@@ -1,0 +1,18 @@
+{
+  "status": "awaiting_user_approval",
+  "migration": "supabase/migrations/202612130001_harden_contract.sql",
+  "sha256": "f0b9923d322eafe930ea4280975210054feffbd21c57276d6ed1ef43a638d9f3",
+  "supplied_schema_sha256": "9cc9d79c388c777c7641decde665d61c9d85226906464dcd4816a916bc861d5c",
+  "validation": {
+    "sql_statements_parsed": 55,
+    "procedural_definitions_parsed": 8,
+    "contract_tables": [
+      "devices",
+      "sensor_readings",
+      "device_settings",
+      "device_events"
+    ],
+    "firmware_rpc_signatures": "unchanged",
+    "database_execution": "NOT PERFORMED; requires explicit user approval"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "PLANTCARE",
+  "auth": {
+    "site_url": "https://plantcare-smart-garden.pages.dev",
+    "additional_redirect_urls": [
+      "https://plantcare-smart-garden.pages.dev/",
+      "https://plantcare-smart-garden.handypearl15.chatgpt.site/",
+      "http://127.0.0.1:4174/",
+      "http://localhost:5181/",
+      "http://127.0.0.1:5181/",
+      "http://localhost:5180/",
+      "io.plantcare://auth"
+    ],
+    "minimum_password_length": 12,
+    "email": {
+      "enable_confirmations": true
+    }
+  },
+  "db": {
+    "ssl_enforcement": {
+      "enabled": true
+    }
+  }
+}

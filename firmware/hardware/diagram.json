@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "author": "Team 24 - Akilli IoT Bitki Bakim Sistemi (Odev 2)",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 20, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd",
+      "top": -230,
+      "left": -120,
+      "attrs": { "pins": "i2c", "i2cAddress": "0x27", "background": "blue", "color": "white" }
+    },
+    {
+      "type": "chip-bme280",
+      "id": "bme",
+      "top": -80,
+      "left": -280,
+      "attrs": { "temperature": "23", "humidity": "50" }
+    },
+    { "type": "chip-bh1750", "id": "bh", "top": 30, "left": -280, "attrs": { "lux": "1200" } },
+    {
+      "type": "chip-soil",
+      "id": "soil",
+      "top": 140,
+      "left": -280,
+      "attrs": { "moisture": "55", "fault": "0" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_phys",
+      "top": 265,
+      "left": -370,
+      "attrs": { "value": "1" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_water",
+      "top": 265,
+      "left": -240,
+      "attrs": { "value": "1" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_wifi",
+      "top": 265,
+      "left": -95,
+      "attrs": { "value": "1" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_pump",
+      "top": -110,
+      "left": 210,
+      "attrs": { "transistor": "pnp" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_led",
+      "top": -10,
+      "left": 210,
+      "attrs": { "transistor": "pnp" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_fan",
+      "top": 90,
+      "left": 210,
+      "attrs": { "transistor": "pnp" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_heater",
+      "top": 190,
+      "left": 210,
+      "attrs": { "transistor": "pnp" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_pump",
+      "top": -110,
+      "left": 385,
+      "attrs": { "color": "blue", "label": "M1 Pompa" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pump",
+      "top": -60,
+      "left": 375,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_grow",
+      "top": -10,
+      "left": 385,
+      "attrs": { "color": "purple", "label": "LED1 Grow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_grow",
+      "top": 40,
+      "left": 375,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fan",
+      "top": 90,
+      "left": 385,
+      "attrs": { "color": "green", "label": "M2 Fan" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fan",
+      "top": 140,
+      "left": 375,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_heater",
+      "top": 190,
+      "left": 385,
+      "attrs": { "color": "red", "label": "H1 Isitici" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_heater",
+      "top": 240,
+      "left": 375,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_lcd",
+      "top": -255,
+      "left": -120,
+      "attrs": { "text": "Canli Kapali-Cevrim Durum Ekrani (I2C 0x27)" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_phys",
+      "top": 240,
+      "left": -405,
+      "attrs": { "text": "Fizik Modu" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_water",
+      "top": 240,
+      "left": -285,
+      "attrs": { "text": "S1 Su Deposu" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "lbl_wifi",
+      "top": 240,
+      "left": -125,
+      "attrs": { "text": "Wi-Fi (R6)" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "lcd:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "lcd:SDA", "esp:21", "blue", [ "v0" ] ],
+    [ "lcd:SCL", "esp:22", "yellow", [ "v0" ] ],
+    [ "bme:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "bme:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "bme:SDO", "esp:GND.1", "black", [ "v0" ] ],
+    [ "bme:SDA", "esp:21", "blue", [ "v0" ] ],
+    [ "bme:SCL", "esp:22", "yellow", [ "v0" ] ],
+    [ "bh:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "bh:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "bh:ADDR", "esp:GND.1", "black", [ "v0" ] ],
+    [ "bh:SDA", "esp:21", "blue", [ "v0" ] ],
+    [ "bh:SCL", "esp:22", "yellow", [ "v0" ] ],
+    [ "soil:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "soil:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "soil:SIG", "esp:34", "green", [ "v0" ] ],
+    [ "sw_phys:2", "esp:13", "magenta", [ "v0" ] ],
+    [ "sw_phys:3", "esp:GND.1", "black", [ "v0" ] ],
+    [ "sw_water:2", "esp:27", "cyan", [ "v0" ] ],
+    [ "sw_water:3", "esp:GND.1", "black", [ "v0" ] ],
+    [ "sw_wifi:2", "esp:14", "orange", [ "v0" ] ],
+    [ "sw_wifi:3", "esp:GND.1", "black", [ "v0" ] ],
+    [ "relay_pump:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_pump:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_pump:IN", "esp:25", "blue", [ "v0" ] ],
+    [ "relay_pump:COM", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_pump:NO", "led_pump:A", "blue", [ "v0" ] ],
+    [ "led_pump:C", "r_pump:1", "black", [ "v0" ] ],
+    [ "r_pump:2", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_led:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_led:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_led:IN", "esp:26", "purple", [ "v0" ] ],
+    [ "relay_led:COM", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_led:NO", "led_grow:A", "purple", [ "v0" ] ],
+    [ "led_grow:C", "r_grow:1", "black", [ "v0" ] ],
+    [ "r_grow:2", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_fan:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_fan:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_fan:IN", "esp:33", "green", [ "v0" ] ],
+    [ "relay_fan:COM", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_fan:NO", "led_fan:A", "green", [ "v0" ] ],
+    [ "led_fan:C", "r_fan:1", "black", [ "v0" ] ],
+    [ "r_fan:2", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_heater:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_heater:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_heater:IN", "esp:32", "orange", [ "v0" ] ],
+    [ "relay_heater:COM", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_heater:NO", "led_heater:A", "red", [ "v0" ] ],
+    [ "led_heater:C", "r_heater:1", "black", [ "v0" ] ],
+    [ "r_heater:2", "esp:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

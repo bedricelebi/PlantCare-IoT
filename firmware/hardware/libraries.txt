@@ -1,0 +1,5 @@
+Adafruit BME280 Library
+Adafruit Unified Sensor
+BH1750
+ArduinoJson
+LiquidCrystal I2C

@@ -1,0 +1,28 @@
+-- PREPARED ONLY. Do not execute until deployment/provisioning is approved.
+-- Run as the project administrator after the migration, not from the Flutter app.
+-- Replace BOTH UUID placeholders. Use the same device UUID in the ESP32 firmware.
+begin;
+do $provision$
+declare
+  v_owner uuid := 'REPLACE_WITH_AUTH_USER_UUID'::uuid;
+  v_device uuid := 'REPLACE_WITH_DEVICE_UUID'::uuid;
+begin
+  if not exists (select 1 from auth.users where id = v_owner) then
+    raise exception 'Create and confirm the owner account first';
+  end if;
+  if exists (select 1 from public.devices where id = v_device and owner_id is distinct from v_owner) then
+    raise exception 'That device UUID is already assigned elsewhere';
+  end if;
+  insert into public.devices(id, owner_id, name, plant_name)
+    values(v_device, v_owner, 'Living room ESP32', 'Monstera deliciosa')
+    on conflict(id) do nothing;
+  insert into public.device_settings(device_id) values(v_device)
+    on conflict(device_id) do nothing;
+end;
+$provision$;
+commit;
+
+-- Administrator only, after replacing the same device UUID below.
+-- Copy the secret directly to private firmware; do not share it in app configuration/logs.
+select id, device_secret from public.devices
+where id = 'REPLACE_WITH_DEVICE_UUID'::uuid;
